@@ -268,6 +268,9 @@ function loop(ts) {
     }
   }
   draw();
+  // endGame() puede haberse llamado dentro de este frame (lockPiece -> spawn);
+  // no reprogramar el bucle o las fichas seguirían apareciendo.
+  if (gameOver) return;
   animId = requestAnimationFrame(loop);
 }
 
